@@ -98,7 +98,7 @@ function App() {
       : null;
 
   const playAudioSound = () => {
-    if (audiourl == null) return;
+    if (audiourl === null) return;
     const audio = new Audio(audiourl);
     audio.play();
   };
@@ -181,7 +181,7 @@ function App() {
           </div>
         </div>
         <main className="content">
-          {wordToSearch == "" || wordToSearch === null ? (
+          {wordToSearch === "" || wordToSearch === null ? (
             <div className="no-search">
               <h1>Nothing to Search</h1>
               <p>
@@ -212,7 +212,7 @@ function App() {
                     return (
                       <span key={index}>
                         Source{" "}
-                        <a href={source} target="_blank">
+                        <a href={source} target="_blank" rel="noreferrer">
                           {source} <NewWindowIcon />
                         </a>
                       </span>

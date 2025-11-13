@@ -1,70 +1,183 @@
-# Getting Started with Create React App
+# BrainBook - Dictionary Web Application
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, responsive dictionary web application built with React that provides word definitions, pronunciations, synonyms, and more using the Free Dictionary API.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- 🔍 **Word Search**: Search for any English word and get detailed definitions
+- 🔊 **Audio Pronunciation**: Listen to the correct pronunciation of words
+- 📚 **Comprehensive Information**: Get part of speech, definitions, examples, synonyms, and antonyms
+- 🎨 **Theme Toggle**: Switch between light and dark themes
+- ✍️ **Font Selection**: Choose from Serif, Sans-Serif, or Monospace fonts
+- 📱 **Responsive Design**: Works seamlessly on desktop and mobile devices
+- ⚡ **Fast & Lightweight**: Optimized bundle size for quick loading
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **React 18.2.0** - UI framework
+- **Create React App** - Build tooling
+- **Free Dictionary API** - Word data source
+- **CSS3** - Styling with custom properties
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Getting Started
 
-### `npm test`
+### Prerequisites
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Node.js (v14 or higher)
+- npm or yarn
 
-### `npm run build`
+### Installation
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd brainbook
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2. Install dependencies:
+```bash
+npm install
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+3. Start the development server:
+```bash
+npm start
+```
 
-### `npm run eject`
+The app will open at [http://localhost:3000](http://localhost:3000)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Available Scripts
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- `npm start` - Runs the app in development mode
+- `npm test` - Launches the test runner
+- `npm run build` - Builds the app for production
+- `npm run eject` - Ejects from Create React App (one-way operation)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Building for Production
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Create an optimized production build:
 
-## Learn More
+```bash
+npm run build
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The build folder will contain the production-ready files.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Deployment
 
-### Code Splitting
+This application is configured for easy deployment to multiple platforms:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Vercel (Recommended)
 
-### Analyzing the Bundle Size
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+1. Push your code to GitHub
+2. Import your repository on Vercel
+3. Vercel will automatically detect the React app and deploy
 
-### Making a Progressive Web App
+Or using Vercel CLI:
+```bash
+npm install -g vercel
+vercel
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Netlify
 
-### Advanced Configuration
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+1. Push your code to GitHub
+2. Connect your repository on Netlify
+3. Netlify will use the `netlify.toml` configuration for deployment
 
-### Deployment
+Or drag and drop the `build` folder to Netlify's web interface.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### GitHub Pages
 
-### `npm run build` fails to minify
+1. Add to `package.json`:
+```json
+"homepage": "https://yourusername.github.io/brainbook"
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+2. Install gh-pages:
+```bash
+npm install --save-dev gh-pages
+```
+
+3. Add deploy scripts to `package.json`:
+```json
+"predeploy": "npm run build",
+"deploy": "gh-pages -d build"
+```
+
+4. Deploy:
+```bash
+npm run deploy
+```
+
+### Other Platforms
+
+The built static files in the `build` folder can be deployed to:
+- AWS S3 + CloudFront
+- Google Firebase Hosting
+- Heroku
+- Render
+- Any static hosting service
+
+## Project Structure
+
+```
+brainbook/
+├── public/              # Static files
+│   ├── index.html      # HTML entry point
+│   └── manifest.json   # PWA manifest
+├── src/
+│   ├── App.js          # Main application component
+│   ├── index.js        # React entry point
+│   ├── variables.js    # API configuration
+│   ├── icons/          # SVG icon components
+│   ├── styles/         # CSS stylesheets
+│   └── assets/         # Images and fonts
+├── vercel.json         # Vercel configuration
+├── netlify.toml        # Netlify configuration
+└── package.json        # Project dependencies
+```
+
+## How It Works
+
+1. User enters a word in the search box
+2. App fetches data from the Free Dictionary API
+3. Results are parsed and displayed with:
+   - Word and phonetic pronunciation
+   - Audio pronunciation (when available)
+   - Definitions grouped by part of speech
+   - Example sentences
+   - Synonyms and antonyms
+   - Source references
+
+## API
+
+This app uses the [Free Dictionary API](https://dictionaryapi.dev/):
+- Endpoint: `https://api.dictionaryapi.dev/api/v2/entries/en/{word}`
+- No API key required
+- Free to use
+
+## Browser Support
+
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## License
+
+This project is open source and available under the MIT License.
+
+## Acknowledgments
+
+- [Free Dictionary API](https://dictionaryapi.dev/) for providing the word data
+- [Create React App](https://create-react-app.dev/) for the build setup
+- Font families: Inconsolata, Inter, and Lora
