@@ -172,7 +172,6 @@ function App() {
                 placeholder="Search here"
                 className="input"
                 value={wordToSearch}
-                checked
                 onChange={(event) => setWordToSearch(event.target.value)}
               />
             </form>
